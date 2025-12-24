@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Warna disesuaikan dengan aksen Jupyter Notebook */
+            --bg: #ffffff;
+            --subtle-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --primary: #007bff; /* Biru Jupyter */
+            --secondary: #6c757d;
+            --text-main: #212529;
+            --text-muted: #666666;
+            --border: #e1e4e8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            /* Background grid halus agar tidak kaku */
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 60px 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 24px rgba(0, 123, 255, 0.1);
+        }
+
+        .card h3 {
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: #e7f3ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        /* Badge status materi */
+        .card::after {
+            content: "Notebook";
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 0.7rem;
+            background: var(--subtle-bg);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Delay animasi otomatis */
+        .card:nth-child(n) { animation-delay: calc(0.06s * var(--i)); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Python Lab Notes</h1>
+        <p>Dokumentasi interaktif pembelajaran mandiri pemrograman Python</p>
+    </header>
+
+    <div class="grid">
+        <a href="materi/Pengenalan_python.html" class="card" style="--i:1">
+            <div class="icon">01</div>
+            <h3>Pengenalan Python</h3>
+            <p>Dasar algoritma dan persiapan lingkungan kerja Python.</p>
+        </a>
+
+        <a href="materi/variabel.html" class="card" style="--i:2">
+            <div class="icon">02</div>
+            <h3>Variabel</h3>
+            <p>Konsep penyimpanan data dan aturan penamaan objek.</p>
+        </a>
+
+        <a href="materi/tipe_data.html" class="card" style="--i:3">
+            <div class="icon">03</div>
+            <h3>Tipe Data</h3>
+            <p>Eksplorasi tipe data dasar: String, Number, dan Boolean.</p>
+        </a>
+
+        <a href="materi/Operator.html" class="card" style="--i:4">
+            <div class="icon">04</div>
+            <h3>Operator</h3>
+            <p>Operasi aritmatika, perbandingan, dan logika pemrograman.</p>
+        </a>
+
+        <a href="materi/Flowchart.html" class="card" style="--i:5">
+            <div class="icon">05</div>
+            <h3>Flowchart</h3>
+            <p>Visualisasi alur logika program melalui diagram alir.</p>
+        </a>
+
+        <a href="materi/Percabangan.html" class="card" style="--i:6">
+            <div class="icon">06</div>
+            <h3>Percabangan</h3>
+            <p>Pengambilan keputusan dengan struktur If, Elif, dan Else.</p>
+        </a>
+
+        <a href="materi/Perulangan.html" class="card" style="--i:7">
+            <div class="icon">07</div>
+            <h3>Perulangan</h3>
+            <p>Otomatisasi tugas berulang dengan For dan While loop.</p>
+        </a>
+
+        <a href="materi/Lisst.html" class="card" style="--i:8">
+            <div class="icon">08</div>
+            <h3>List</h3>
+            <p>Bekerja dengan koleksi data urutan yang dinamis.</p>
+        </a>
+
+        <a href="materi/Tuplee.html" class="card" style="--i:9">
+            <div class="icon">09</div>
+            <h3>Tuple</h3>
+            <p>Koleksi data permanen (immutable) dalam Python.</p>
+        </a>
+
+        <a href="materi/Dictionary.html" class="card" style="--i:10">
+            <div class="icon">10</div>
+            <h3>Dictionary</h3>
+            <p>Penyimpanan data berbasis Key-Value yang efisien.</p>
+        </a>
+
+        <a href="materi/String.html" class="card" style="--i:11">
+            <div class="icon">11</div>
+            <h3>Manipulasi String</h3>
+            <p>Teknik pengolahan teks lanjutan dan slicing.</p>
+        </a>
+
+        <a href="materi/Fungsi.html" class="card" style="--i:12">
+            <div class="icon">12</div>
+            <h3>Fungsi</h3>
+            <p>Membuat blok kode modular untuk efisiensi program.</p>
+        </a>
+
+        <a href="materi/Rekursif.html" class="card" style="--i:13">
+            <div class="icon">13</div>
+            <h3>Rekursif</h3>
+            <p>Teknik fungsi yang memanggil dirinya sendiri.</p>
+        </a>
+
+        <a href="materi/List_Comprehesion.html" class="card" style="--i:14">
+            <div class="icon">14</div>
+            <h3>List Comprehesion</h3>
+            <p>Sintaks ringkas untuk memproses koleksi data.</p>
+        </a>
+
+        <a href="materi/Error.html" class="card" style="--i:15">
+            <div class="icon">15</div>
+            <h3>Handling Error</h3>
+            <p>Strategi menangani exception dan debugging kode.</p>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
